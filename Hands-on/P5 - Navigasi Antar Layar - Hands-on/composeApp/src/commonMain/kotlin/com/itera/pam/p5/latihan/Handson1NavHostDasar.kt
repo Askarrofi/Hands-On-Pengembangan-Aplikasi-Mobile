@@ -22,8 +22,12 @@ fun Handson1Screen() {
     val navController = rememberNavController()
 
     // TODO 1: Panggil NavHost(navController = navController, startDestination = "home") { ... }
-    // TODO 2: Di dalamnya, daftarkan composable("home") { HomeScreen(navController) }
-    // TODO 3: Daftarkan juga composable("detail") { DetailScreen(navController) }
+    NavHost(navController = navController, startDestination = "home") {
+        // TODO 2: Di dalamnya, daftarkan composable("home") { HomeScreen(navController) }
+        composable("home") { HomeScreen(navController) }
+        // TODO 3: Daftarkan juga composable("detail") { DetailScreen(navController) }
+        composable("detail") { DetailScreen(navController) }
+    }
 
     Text(
         "Belum diimplementasikan — lengkapi TODO 1-3 di atas",
@@ -37,6 +41,7 @@ private fun HomeScreen(navController: NavHostController) {
         Text("Home Screen")
         Button(onClick = {
             // TODO 4: Navigasi ke "detail" dengan navController.navigate("detail")
+            navController.navigate("detail")
         }) {
             Text("Buka Detail")
         }
@@ -49,6 +54,7 @@ private fun DetailScreen(navController: NavHostController) {
         Text("Detail Screen")
         Button(onClick = {
             // TODO 5: Kembali ke layar sebelumnya dengan navController.popBackStack()
+            navController.popBackStack()
         }) {
             Text("< Kembali")
         }

@@ -18,7 +18,7 @@ import com.itera.pam.p1.getPlatformName
 
 fun getGreetingMessage(): String {
     // Kode kamu di sini...
-    return "TODO: lengkapi getGreetingMessage()"
+    return "Halo dari ${getPlatformName()}"
 }
 
 @Composable

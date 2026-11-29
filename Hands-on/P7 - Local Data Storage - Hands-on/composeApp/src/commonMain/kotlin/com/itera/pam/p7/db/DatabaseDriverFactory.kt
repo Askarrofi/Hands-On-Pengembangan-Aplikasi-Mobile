@@ -6,6 +6,6 @@ import app.cash.sqldelight.db.SqlDriver
 // - androidMain -> AndroidSqliteDriver (butuh Context)
 // - iosMain     -> NativeSqliteDriver
 // - desktopMain -> JdbcSqliteDriver (perlu Schema.create() manual)
-expect class DatabaseDriverFactory {
+expect class DatabaseDriverFactory(preferensiQueries: Any, preferensiQueries: Any) {
     fun createDriver(): SqlDriver
 }

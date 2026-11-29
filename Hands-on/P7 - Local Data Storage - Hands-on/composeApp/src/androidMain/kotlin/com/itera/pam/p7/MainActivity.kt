@@ -9,7 +9,7 @@ import com.itera.pam.p7.db.DatabaseDriverFactory
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val database = AppDatabase(DatabaseDriverFactory(applicationContext).createDriver())
+        val database = AppDatabase(DatabaseDriverFactory().createDriver())
         setContent {
             App(database)
         }

@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 // memanggilnya dari tombol di bawah.
 //
 // TODO 1: import com.itera.pam.p9.vibrate
+import com.itera.pam.p9.vibrate
 // TODO 2: Panggil vibrate() di dalam onClick tombol
 // TODO 3: Tambahkan Text yang menjelaskan platform mana yang benar-benar
 //         bergetar (Android & iOS bergetar sungguhan, Desktop hanya
@@ -23,8 +24,13 @@ import androidx.compose.ui.unit.dp
 fun Handson1Screen() {
     Column(modifier = Modifier.padding(16.dp)) {
         Text("Hands-on 1: Getar Perangkat (expect/actual)")
-        Button(onClick = { /* TODO 2 */ }) {
+        Button(onClick = { /* TODO 2 */ vibrate() }) {
             Text("Getar!")
         }
+        Text(
+            text = "Catatan: Android dan iOS akan bergetar sungguhan. " +
+                    "Di Desktop, fungsi ini hanya mencetak log ke console.",
+            modifier = Modifier.padding(top = 8.dp)
+        )
     }
 }

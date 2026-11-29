@@ -23,6 +23,10 @@ fun main() = runBlocking {
 
     temperatureSensor()
         // .filter { ... }
+        .filter { temp -> temp >30 }
         // .map { ... }
+        .map { temp -> "⚠ WARNING: Suhu tinggi terdeteksi: 35°C" }
         // .collect { ... }
+        .collect { status -> println(status)
+        }
 }

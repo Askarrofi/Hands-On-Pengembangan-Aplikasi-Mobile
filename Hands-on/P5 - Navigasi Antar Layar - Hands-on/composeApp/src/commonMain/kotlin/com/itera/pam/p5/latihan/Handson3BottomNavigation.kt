@@ -1,10 +1,12 @@
 package com.itera.pam.p5.latihan
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -12,6 +14,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.unit.dp
 
 // Hands-on 3: Bottom Navigation
 // Tugas: buat 3 tab (Home/Search/Profil) dengan NavigationBar yang terhubung
@@ -37,6 +41,7 @@ fun Handson3Screen() {
     val navController = rememberNavController()
 
     Scaffold(
+        modifier = Modifier.height(650.dp),
         bottomBar = {
             NavigationBar {
                 val backStackEntry by navController.currentBackStackEntryAsState()
@@ -58,7 +63,13 @@ fun Handson3Screen() {
                             //     launchSingleTop = true
                             //     restoreState = true
                             // }
-                            navController.navigate(tab.route)
+                            navController.navigate(tab.route) {
+                                     popUpTo(navController.graph.findStartDestination().route!!) {
+                                         saveState = true
+                                     }
+                                     launchSingleTop = true
+                                     restoreState = true
+                                 }
                         },
                         icon = { },
                         label = { Text(tab.label) }
