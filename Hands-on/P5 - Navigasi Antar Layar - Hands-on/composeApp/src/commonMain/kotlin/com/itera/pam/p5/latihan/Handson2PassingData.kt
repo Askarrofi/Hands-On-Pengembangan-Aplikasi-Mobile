@@ -13,6 +13,15 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import kotlinx.serialization.Serializable
+
+@Serializable object HomeRoute
+@Serializable data class DetailRoute(val itemId: Int)
 
 // Hands-on 2: Passing Data via Arguments
 // Tugas: dari daftar item di Home, kirim `itemId` sebagai argumen route ke
@@ -31,25 +40,15 @@ fun Handson2Screen() {
     val navController = rememberNavController()
 
     // TODO 1: NavHost(navController, startDestination = "home") { ... }
-    NavHost(navController, startDestination = "home") {
-        // TODO 2: composable("home") { HomeListScreen(navController) }
-        composable("home") { HomeListScreen(navController) }
-        // TODO 3: composable(
-        //             route = "detail/{itemId}",
-        //             arguments = listOf(navArgument("itemId") { type = NavType.IntType })
-        //         ) { backStackEntry ->
-        //             val itemId = backStackEntry.arguments?.getInt("itemId") ?: -1
-        //             DetailItemScreen(navController, itemId)
-        //         }
-        composable(
-            route = "detail/{itemId}",
-            arguments = listOf(navArgument("itemId") { type = NavType.IntType })
-        ) { backStackEntry ->
-            val itemId = backStackEntry.arguments?.getInt("itemId") ?: -1
-            DetailItemScreen(navController, itemId)
+    NavHost(navController, startDestination = HomeRoute) {
+        composable<HomeRoute> {
+            HomeListScreen(navController)
+        }
+        composable<DetailRoute> { backStackEntry ->
+            val rute = backStackEntry.toRoute<DetailRoute>()
+            DetailItemScreen(navController, rute.itemId)
         }
     }
-
     Text(
         "Belum diimplementasikan — lengkapi TODO 1-3 di atas",
         modifier = Modifier.padding(16.dp)
@@ -62,8 +61,7 @@ private fun HomeListScreen(navController: NavHostController) {
         Text("Daftar Item")
         daftarItem.forEach { item ->
             Button(onClick = {
-                // TODO 4: navController.navigate("detail/${item.id}")
-                navController.navigate("detail/${item.id}")
+                navController.navigate(DetailRoute(item.id))
             }) {
                 Text(item.nama)
             }
